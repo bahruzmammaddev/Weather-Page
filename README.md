@@ -2,7 +2,41 @@
 
 A detailed, responsive weather forecast app built with vanilla HTML, CSS and JavaScript. It uses the free [Open-Meteo](https://open-meteo.com/) API for geocoding and forecast data and deploys to [Cloudflare Pages](https://pages.cloudflare.com/).
 
+[![Deploy to Cloudflare Pages](https://github.com/bahruzmammaddev/Weather-Page/actions/workflows/deploy.yml/badge.svg)](https://github.com/bahruzmammaddev/Weather-Page/actions/workflows/deploy.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-weather--page--a5n.pages.dev-0b63ce?style=flat-square)](https://weather-page-a5n.pages.dev/)
+
 **Live demo:** [weather-page-a5n.pages.dev](https://weather-page-a5n.pages.dev/)
+
+## Table of Contents
+
+- [About](#about)
+- [Demo](#demo)
+- [Features](#features)
+- [Directions (How to use)](#directions-how-to-use)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Project structure](#project-structure)
+- [APIs](#apis)
+- [Deployment](#deployment)
+- [Updates](#updates)
+- [Links](#links)
+- [Support](#support)
+- [Acknowledgements](#acknowledgements)
+
+## About
+
+**Weather App** is a lightweight, dependency-free weather dashboard that gives a complete picture of current conditions and the days ahead. You search for a city and get current weather, a 24-hour hourly forecast, a 7-day outlook and a grid of detailed weather metrics — all in one responsive card.
+
+What makes it different:
+
+- **No frameworks, no build step** — plain HTML, CSS and JavaScript that runs directly in the browser.
+- **Flat, theme-aware design** — a solid-color light and dark interface with custom properties, no CSS gradients.
+- **Animated atmosphere** — sun, moon, stars, clouds, rain, snow, fog and lightning effects react to the real weather and day/night state.
+- **Accessible by design** — semantic landmarks, screen-reader announcements, keyboard-friendly controls, focus indicators, reduced-motion and high-contrast support.
+- **Reliable requests** — timeouts, request cancellation, API response validation and clear error messages.
+- **Free and open data** — powered by the Open-Meteo forecast and geocoding APIs, hosted on Cloudflare Pages.
+
+**Author:** [Bahruz Mammadov](https://github.com/bahruzmammaddev)
 
 ## Demo
 
@@ -25,6 +59,25 @@ All demo screenshots are stored in [`docs/imgs`](docs/imgs).
 - **°C / °F switch** — converts temperatures, dew point and wind speed.
 - **Accessibility** — skip link, semantic landmarks and headings, screen-reader labels, live regions for status/errors, visible focus styles, reduced-motion and high-contrast support.
 - **Resilient requests** — request timeout, stale request cancellation, validation of API responses and distinct error messages for network, rate-limit and server errors.
+
+## Directions (How to use)
+
+1. **Open the app** — visit the [live demo](https://weather-page-a5n.pages.dev/) or run it locally (see [Getting started](#getting-started)).
+2. **Search for a city** — type an English city name (for example `Baku`, `New York`, `Astana` or `Los Angeles`) and press **Enter** or the **Search** button.
+3. **Read the current weather** — the hero card shows the city, condition, temperature, feels-like temperature and today's high/low.
+4. **Scroll the hourly forecast** — swipe or scroll horizontally through the next 24 hours, including precipitation chances.
+5. **Check the 7-day outlook** — each row shows the day, condition icon, rain chance, low/high and a range bar.
+6. **Explore the weather details** — the details grid lists wind, humidity, UV index, pressure, visibility, sunrise/sunset and more.
+7. **Switch units** — use the **°C / °F** button in the header; all temperatures, dew point and wind values update instantly.
+8. **Change the theme** — use the moon/sun button in the header to switch between light and dark themes. Your choice is saved in the browser.
+9. **Search again** — enter another city at any time; an in-flight request is cancelled automatically when you start a new search.
+
+**Troubleshooting**
+
+- **City not found** — try the English spelling or a larger nearby city.
+- **Network error** — check your internet connection and try again.
+- **Too many requests** — wait a moment and retry.
+- **Request timed out** — the request has a 10-second timeout; retry the search.
 
 ## Tech stack
 
@@ -66,6 +119,7 @@ Weather-Page/
 ├── styles/
 │   └── style.css             # Flat light/dark themes and animations
 ├── index.html
+├── README.md
 ├── .gitignore
 └── .prettierrc
 ```
@@ -98,6 +152,23 @@ cp -r scripts styles dist/
 npx wrangler pages deploy dist --project-name=weather-page --branch=master
 ```
 
+## Updates
+
+Recent updates:
+
+- **Docs & screenshots** — refreshed `docs/imgs/demo-1.png` … `demo-4.png` from the live deployment and expanded the README with About, Directions, Updates and support links.
+- **UI rebuild** — flat solid-color design (no gradients), light/dark theme toggle, inline SVG icons, hourly/7-day forecasts and weather details.
+- **Accessibility pass** — landmarks, live regions, screen-reader labels, focus styles, reduced-motion and high-contrast support.
+- **Cloudflare Pages deployment** — GitHub Actions workflow added; deployments run on every push to `master`.
+- **Deployment hardening** — request timeout, stale-request cancellation and clearer API error handling.
+
+Follow the latest updates:
+
+- [Commit history](https://github.com/bahruzmammaddev/Weather-Page/commits/master)
+- [Cloudflare Pages deployment runs](https://github.com/bahruzmammaddev/Weather-Page/actions/workflows/deploy.yml)
+- [Live demo — always the latest deployment](https://weather-page-a5n.pages.dev/)
+- [Open issues](https://github.com/bahruzmammaddev/Weather-Page/issues)
+
 ## Links
 
 - **Live demo:** [https://weather-page-a5n.pages.dev/](https://weather-page-a5n.pages.dev/)
@@ -105,6 +176,7 @@ npx wrangler pages deploy dist --project-name=weather-page --branch=master
 - **Issues:** [github.com/bahruzmammaddev/Weather-Page/issues](https://github.com/bahruzmammaddev/Weather-Page/issues)
 - **Open-Meteo API docs:** [open-meteo.com/en/docs](https://open-meteo.com/en/docs)
 - **Cloudflare Pages docs:** [developers.cloudflare.com/pages](https://developers.cloudflare.com/pages/)
+- **Profile:** [github.com/bahruzmammaddev](https://github.com/bahruzmammaddev)
 
 ## Support
 
