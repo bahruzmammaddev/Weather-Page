@@ -3,36 +3,281 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Detailed weather forecast with hourly and 7-day outlook."
+    />
     <title>Weather App</title>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let stored = null;
+
+        try {
+          stored = localStorage.getItem("weather-theme");
+        } catch (error) {
+          stored = null;
+        }
+
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+
+        root.dataset.theme =
+          stored === "light" || stored === "dark"
+            ? stored
+            : prefersDark
+              ? "dark"
+              : "light";
+      })();
+    </script>
     <link rel="stylesheet" href="./styles/style.css" />
   </head>
 
   <body>
-    <main class="weather-app">
-      <h1>Weather App</h1>
-      <form class="search" novalidate>
+    <a class="skip-link" href="#mainContent">Skip to weather forecast</a>
+
+    <div class="weather-effects" id="weatherEffects" aria-hidden="true">
+      <div class="fx-sun"></div>
+      <div class="fx-moon"></div>
+      <div class="fx-stars" id="fxStars"></div>
+      <div class="fx-clouds">
+        <span class="fx-cloud fx-cloud-1"></span>
+        <span class="fx-cloud fx-cloud-2"></span>
+        <span class="fx-cloud fx-cloud-3"></span>
+        <span class="fx-cloud fx-cloud-4"></span>
+      </div>
+      <div
+        class="fx-precipitation"
+        id="fxPrecipitation"
+        data-mode="none"
+      ></div>
+      <div class="fx-fog">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="fx-lightning"></div>
+    </div>
+
+    <main class="weather-app" id="mainContent">
+      <header class="app-header">
+        <div class="header-text">
+          <h1>Weather App</h1>
+          <p class="subtitle">Live conditions &amp; 7-day forecast</p>
+        </div>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-button"
+            id="themeToggle"
+            aria-label="Switch to dark theme"
+          >
+            <svg
+              class="theme-icon theme-icon-sun"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l-1.41-1.41"
+              />
+            </svg>
+            <svg
+              class="theme-icon theme-icon-moon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="unit-toggle"
+            id="unitToggle"
+            aria-label="Switch to Fahrenheit"
+          >
+            °C
+          </button>
+        </div>
+      </header>
+
+      <form
+        class="search"
+        role="search"
+        aria-label="Weather search by city"
+        novalidate
+      >
         <div class="input-group">
+          <label class="sr-only" for="cityInput">City name</label>
           <input
             type="text"
             id="cityInput"
             placeholder="Enter city"
             autocomplete="off"
+            autocapitalize="words"
+            enterkeyhint="search"
+            spellcheck="false"
+            aria-describedby="inputError"
+            aria-invalid="false"
           />
-          <p id="inputError" class="input-error"></p>
+          <p
+            id="inputError"
+            class="input-error"
+            role="alert"
+            aria-live="assertive"
+            aria-atomic="true"
+          ></p>
         </div>
 
-        <button type="submit">Search</button>
+        <button type="submit">
+          <svg
+            class="btn-icon"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span class="btn-label">Search</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
       </form>
 
-      <section class="weather-card">
-        <h2 id="city">City</h2>
-        <p id="temperature">--°C</p>
-        <p id="condition">Weather condition</p>
+      <p
+        class="sr-only"
+        id="statusMessage"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></p>
 
-        <div class="weather-info">
-          <p>Humidity: <span id="humidity">--%</span></p>
-          <p>Wind: <span id="wind">-- km/h</span></p>
+      <div class="empty-state" id="emptyState">
+        <svg
+          class="empty-icon"
+          viewBox="0 0 24 24"
+          width="48"
+          height="48"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="9" cy="9" r="3.2" />
+          <path
+            d="M9 2.5V4M4.6 4.6l1 1M2.5 9H4M13.4 4.6l-1 1"
+          />
+          <path
+            d="M17.5 20H7.8a5.5 5.5 0 0 1-.8-10.94A6.5 6.5 0 0 1 19 11.4a4.3 4.3 0 0 1-1.5 8.6Z"
+          />
+        </svg>
+        <p>
+          Search for a city to see current conditions, hourly and 7-day
+          forecasts.
+        </p>
+      </div>
+
+      <div class="skeleton" id="skeleton" hidden aria-hidden="true">
+        <div class="skeleton-hero skeleton-pulse"></div>
+        <div class="skeleton-row">
+          <div class="skeleton-block skeleton-pulse"></div>
+          <div class="skeleton-block skeleton-pulse"></div>
+          <div class="skeleton-block skeleton-pulse"></div>
+          <div class="skeleton-block skeleton-pulse"></div>
         </div>
+        <div class="skeleton-lines">
+          <div class="skeleton-line skeleton-pulse"></div>
+          <div class="skeleton-line skeleton-pulse"></div>
+          <div class="skeleton-line skeleton-pulse"></div>
+        </div>
+      </div>
+
+      <section
+        class="weather-card"
+        id="weatherCard"
+        aria-labelledby="city"
+        aria-describedby="condition temperature"
+        hidden
+      >
+        <div class="weather-icon" id="weatherIcon" aria-hidden="true"></div>
+        <h2 id="city">City</h2>
+        <p id="condition">Weather condition</p>
+        <p id="temperature">--°</p>
+        <p class="feels-like">
+          Feels like <span id="feelsLike">--°</span>
+        </p>
+        <p class="temp-range">
+          H <span id="tempHigh">--°</span> · L <span id="tempLow">--°</span>
+        </p>
+        <p class="updated" id="updated"></p>
+      </section>
+
+      <section
+        class="panel hourly-section"
+        id="hourlySection"
+        aria-labelledby="hourlyHeading"
+        hidden
+      >
+        <h2 class="section-title" id="hourlyHeading">Hourly forecast</h2>
+        <ul
+          class="hourly-list"
+          id="hourlyList"
+          aria-label="Next 24 hours"
+        ></ul>
+      </section>
+
+      <section
+        class="panel daily-section"
+        id="dailySection"
+        aria-labelledby="dailyHeading"
+        hidden
+      >
+        <h2 class="section-title" id="dailyHeading">7-day forecast</h2>
+        <ul
+          class="daily-list"
+          id="dailyList"
+          aria-label="7-day forecast"
+        ></ul>
+      </section>
+
+      <section
+        class="details-section"
+        id="detailsSection"
+        aria-labelledby="detailsHeading"
+        hidden
+      >
+        <h2 class="section-title" id="detailsHeading">Weather details</h2>
+        <dl class="details-grid" id="detailsGrid"></dl>
       </section>
     </main>
 
